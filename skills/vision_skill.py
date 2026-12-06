@@ -36,7 +36,7 @@ def run(command):
 
 
         prompt = """
-You are Avan AI.
+You are Ultron AI.
 
 Analyze the computer screenshot.
 

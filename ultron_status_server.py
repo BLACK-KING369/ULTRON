@@ -1,4 +1,4 @@
-# avan_status_server.py
+# Ultron_status_server.py
 
 import json
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -24,7 +24,7 @@ _state = {
 _lock = Lock()
 
 
-class AvanStatusHandler(BaseHTTPRequestHandler):
+class UltronStatusHandler(BaseHTTPRequestHandler):
 
     def _send_json(self, data, status=200):
 
@@ -72,7 +72,7 @@ class AvanStatusHandler(BaseHTTPRequestHandler):
 
             self._send_json({
                 "online": True,
-                "service": "Avan Status Server"
+                "service": "Ultron Status Server"
             })
 
             return
@@ -161,11 +161,11 @@ def start_server():
 
     server = HTTPServer(
         (HOST, PORT),
-        AvanStatusHandler
+        UltronStatusHandler
     )
 
     print("=" * 45)
-    print("        AVAN STATUS SERVER")
+    print("        Ultron STATUS SERVER")
     print("=" * 45)
 
     print(
@@ -191,7 +191,7 @@ def start_server():
 
     except KeyboardInterrupt:
 
-        print("\n🛑 Avan Status Server stopped.")
+        print("\n🛑 Ultron Status Server stopped.")
 
     finally:
 

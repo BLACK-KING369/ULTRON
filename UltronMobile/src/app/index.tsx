@@ -4,7 +4,7 @@ import { View, Text, StyleSheet } from "react-native";
 export default function HomeScreen() {
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>◉ AVAN</Text>
+      <Text style={styles.title}>◉ Ultron</Text>
       <Text style={styles.subtitle}>REMOTE COMMAND SYSTEM</Text>
 
       <View style={styles.status}>

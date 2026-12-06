@@ -40,7 +40,7 @@ def detect_intent(text):
         "system lock",
         "band ho jao",
         "lock ho jao",
-        "so jao avan",
+        "so jao Ultron",
         "show desktop",
         "screenshot",
         "volume up",

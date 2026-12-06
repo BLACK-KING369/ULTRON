@@ -64,7 +64,7 @@ def run(command):
                     2
                 )
 
-            cv2.imshow("Avan Presence Monitor", frame)
+            cv2.imshow("Ultron Presence Monitor", frame)
 
             if cv2.waitKey(1) & 0xFF == 27:
                 break

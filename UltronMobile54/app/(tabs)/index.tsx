@@ -53,7 +53,7 @@ export default function HomeScreen() {
 
       const data = await response.json();
 
-      console.log('AVAN RESPONSE:', data);
+      console.log('Ultron RESPONSE:', data);
 
       setLogs((prev) => [
         ...prev,
@@ -67,7 +67,7 @@ export default function HomeScreen() {
       setLogs((prev) => [
         ...prev,
         '> ERROR: PC connection failed.',
-        '> Check Avan Remote Server and Wi-Fi.',
+        '> Check Ultron Remote Server and Wi-Fi.',
       ]);
     } finally {
       setSending(false);
@@ -80,7 +80,7 @@ export default function HomeScreen() {
 
       {/* HEADER */}
       <View style={styles.header}>
-        <Text style={styles.logo}>◉ AVAN</Text>
+        <Text style={styles.logo}>◉ Ultron</Text>
 
         <Text style={styles.subtitle}>
           PERSONAL AI SYSTEM
@@ -105,7 +105,7 @@ export default function HomeScreen() {
       {/* CONSOLE */}
       <View style={styles.console}>
         <Text style={styles.consoleTitle}>
-          AVAN COMMAND CONSOLE
+          Ultron COMMAND CONSOLE
         </Text>
 
         <ScrollView
@@ -175,7 +175,7 @@ export default function HomeScreen() {
 
       {/* FOOTER */}
       <Text style={styles.footer}>
-        AVAN REMOTE CONTROL • v1.0
+        Ultron REMOTE CONTROL • v1.0
       </Text>
     </View>
   );

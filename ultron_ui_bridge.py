@@ -1,7 +1,7 @@
 from PySide6.QtCore import QObject, Signal
 
 
-class AvanUIBridge(QObject):
+class UltronUIBridge(QObject):
 
     # Main status
     status_changed = Signal(str)
@@ -15,12 +15,12 @@ class AvanUIBridge(QObject):
     def set_status(self, status):
         status = status.upper()
 
-        print(f"[AVAN UI] STATUS: {status}")
+        print(f"[Ultron UI] STATUS: {status}")
 
         self.status_changed.emit(status)
 
     def set_command(self, command):
-        print(f"[AVAN UI] COMMAND: {command}")
+        print(f"[Ultron UI] COMMAND: {command}")
 
         self.command_changed.emit(command)
 
@@ -28,7 +28,7 @@ class AvanUIBridge(QObject):
         state = bool(online)
 
         print(
-            f"[AVAN UI] MODULE: {module} = "
+            f"[Ultron UI] MODULE: {module} = "
             f"{'ONLINE' if state else 'OFFLINE'}"
         )
 
@@ -38,4 +38,4 @@ class AvanUIBridge(QObject):
         )
 
 
-ui_bridge = AvanUIBridge()
+ui_bridge = UltronUIBridge()

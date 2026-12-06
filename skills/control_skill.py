@@ -1,66 +1,48 @@
+
 import pyautogui
-import time
 
 
 def run(command):
 
-    text = command.lower()
+    text = command.lower().strip()
 
-
-    # TYPE TEXT
-    if "type" in text or "likho" in text:
-
-        words = text.replace("type", "")
-        words = words.replace("likho", "")
-
-        pyautogui.write(words.strip(), interval=0.05)
-
-        return "Typing done Boss."
-
-
-    # CLICK
-    if "click" in text or "click karo" in text:
-
-        pyautogui.click()
-
-        return "Clicked Boss."
-
-
-    # DOUBLE CLICK
+    # DOUBLE CLICK - check before single click
     if "double click" in text:
 
         pyautogui.doubleClick()
-
         return "Double click done Boss."
 
-
-    # MOVE MOUSE
+    # MOUSE MOVEMENT
     if "mouse right" in text:
-
-        pyautogui.moveRel(200,0,duration=1)
-
+        pyautogui.moveRel(200, 0, duration=0.5)
         return "Moving mouse right Boss."
 
-
     if "mouse left" in text:
-
-        pyautogui.moveRel(-200,0,duration=1)
-
+        pyautogui.moveRel(-200, 0, duration=0.5)
         return "Moving mouse left Boss."
 
-
     if "mouse up" in text:
-
-        pyautogui.moveRel(0,-200,duration=1)
-
+        pyautogui.moveRel(0, -200, duration=0.5)
         return "Moving mouse up Boss."
 
-
     if "mouse down" in text:
-
-        pyautogui.moveRel(0,200,duration=1)
-
+        pyautogui.moveRel(0, 200, duration=0.5)
         return "Moving mouse down Boss."
 
+    # SINGLE CLICK
+    if text == "click" or text == "click karo":
+        pyautogui.click()
+        return "Clicked Boss."
+
+    # TYPE TEXT
+    if text.startswith("type ") or text.startswith("likho "):
+
+        words = text.split(" ", 1)[1].strip()
+
+        if not words:
+            return "Please tell me what to type Boss."
+
+        pyautogui.write(words, interval=0.03)
+        return "Typing done Boss."
 
     return None

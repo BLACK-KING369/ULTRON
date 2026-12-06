@@ -16,7 +16,7 @@ HOST = "0.0.0.0"
 PORT = 8765
 
 
-class AvanHandler(BaseHTTPRequestHandler):
+class UltronHandler(BaseHTTPRequestHandler):
 
     def send_json(self, data, status=200):
 
@@ -41,7 +41,7 @@ class AvanHandler(BaseHTTPRequestHandler):
 
             self.send_json({
                 "status": "online",
-                "assistant": "Avan"
+                "assistant": "Ultron"
             })
 
             return
@@ -95,7 +95,7 @@ class AvanHandler(BaseHTTPRequestHandler):
             answer = brain.think(command)
 
             print(
-                f"🤖 Avan response: {answer}"
+                f"🤖 Ultron response: {answer}"
             )
 
             self.send_json({
@@ -120,11 +120,11 @@ def start_server():
 
     server = HTTPServer(
         (HOST, PORT),
-        AvanHandler
+        UltronHandler
     )
 
     print("=" * 45)
-    print("📡 AVAN REMOTE SERVER")
+    print("📡 Ultron REMOTE SERVER")
     print("=" * 45)
     print(
         f"🟢 Server running on port {PORT}"

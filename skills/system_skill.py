@@ -64,7 +64,7 @@ def run(command):
 
         os.makedirs(desktop, exist_ok=True)
 
-        filename = time.strftime("Avan_screenshot_%Y%m%d_%H%M%S.png")
+        filename = time.strftime("Ultron_screenshot_%Y%m%d_%H%M%S.png")
 
         path = os.path.join(desktop, filename)
 

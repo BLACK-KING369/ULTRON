@@ -35,3 +35,4 @@ database/*.db
 
 # Local Claude/tool settings
 .claude/
+.venv312/

@@ -3,11 +3,11 @@ import math
 import random
 
 
-class AvanOrb:
+class UltronOrb:
     def __init__(self):
         self.root = tk.Tk()
 
-        self.root.title("AVAN")
+        self.root.title("Ultron")
         self.root.geometry("600x600")
         self.root.configure(bg="#05070d")
         self.root.resizable(False, False)
@@ -83,7 +83,7 @@ class AvanOrb:
             outline=""
         )
 
-        # AVAN text
+        # Ultron text
         self.canvas.create_text(
             300,
             410,
@@ -179,5 +179,5 @@ class AvanOrb:
 
 if __name__ == "__main__":
 
-    avan = AvanOrb()
-    avan.run()
+    Ultron = UltronOrb()
+    Ultron.run()

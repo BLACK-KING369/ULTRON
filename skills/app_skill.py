@@ -1,74 +1,73 @@
-import os
+
 import subprocess
+
+
+# ==========================================
+# APP COMMANDS
+# ==========================================
+
+APPS = {
+    "google chrome": ["cmd", "/c", "start", "", "chrome"],
+    "chrome": ["cmd", "/c", "start", "", "chrome"],
+    "visual studio code": ["code"],
+    "vs code": ["code"],
+    "calculator": ["calc"],
+    "notepad": ["notepad"],
+    "file explorer": ["explorer"]
+}
 
 
 def run(command):
 
-    text = command.lower()
+    text = command.lower().strip()
 
+    # ======================================
+    # CLOSE APPS
+    # ======================================
 
-    # ---------------- CLOSE APPS ----------------
+    if text.startswith(("close ", "band karo ", "band kar do ")):
 
-    if "close" in text or "band karo" in text or "band kar do" in text:
+        name = text
 
-        if "notepad" in text:
+        for prefix in ("close ", "band karo ", "band kar do "):
+            if name.startswith(prefix):
+                name = name[len(prefix):].strip()
+                break
 
-            os.system("taskkill /f /im notepad.exe")
+        close_apps = {
+            "notepad": "notepad.exe",
+            "chrome": "chrome.exe",
+            "calculator": "CalculatorApp.exe"
+        }
 
-            return "Closing Notepad Boss."
+        if name not in close_apps:
+            return None
 
+        return (
+            f"Closing {name} requires confirmation. "
+            "No application was closed Boss."
+        )
 
-        if "chrome" in text:
+    # ======================================
+    # OPEN APPS
+    # ======================================
 
-            os.system("taskkill /f /im chrome.exe")
+    if not text.startswith(("open ", "khol ", "start ")):
+        return None
 
-            return "Closing Chrome Boss."
+    name = text
 
+    for prefix in ("open ", "khol ", "start "):
+        if name.startswith(prefix):
+            name = name[len(prefix):].strip()
+            break
 
-        if "calculator" in text:
+    if name not in APPS:
+        return None
 
-            os.system("taskkill /f /im CalculatorApp.exe")
+    try:
+        subprocess.Popen(APPS[name])
+        return f"Opening {name} Boss."
 
-            return "Closing Calculator Boss."
-
-
-
-    # ---------------- OPEN APPS ----------------
-
-    apps = {
-
-        "chrome": "start chrome",
-        "google chrome": "start chrome",
-
-        "vs code": "code",
-        "visual studio code": "code",
-
-        "calculator": "calc",
-
-        "notepad": "notepad",
-
-        "file explorer": "explorer"
-
-    }
-
-
-    for app, action in apps.items():
-
-        if app in text and (
-            "open" in text
-            or "khol" in text
-            or "start" in text
-        ):
-
-            try:
-
-                os.system(action)
-
-                return f"Opening {app} Boss."
-
-            except:
-
-                return f"Sorry Boss, I couldn't open {app}."
-
-
-    return None
+    except (FileNotFoundError, OSError):
+        return f"Sorry Boss, I couldn't find {name}."

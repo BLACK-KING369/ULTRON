@@ -10,21 +10,21 @@ PYTHON = sys.executable
 
 
 def main():
-    # Start Avan HUD
+    # Start Ultron HUD
     hud = subprocess.Popen(
         [
             PYTHON,
             os.path.join(
                 ROOT_DIR,
                 "ui",
-                "avan_hud.py"
+                "Ultron_hud.py"
             )
         ],
         cwd=ROOT_DIR
     )
 
-    # Start Avan AI
-    avan = subprocess.Popen(
+    # Start Ultron AI
+    Ultron = subprocess.Popen(
         [
             PYTHON,
             os.path.join(
@@ -37,17 +37,17 @@ def main():
 
     try:
         hud.wait()
-        avan.wait()
+        Ultron.wait()
 
     except KeyboardInterrupt:
-        print("\n🛑 Closing Avan AI...")
+        print("\n🛑 Closing Ultron AI...")
 
     finally:
-        for process in (hud, avan):
+        for process in (hud, Ultron):
             if process.poll() is None:
                 process.terminate()
 
-        print("✅ Avan AI closed.")
+        print("✅ Ultron AI closed.")
 
 
 if __name__ == "__main__":

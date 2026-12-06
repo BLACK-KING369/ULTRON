@@ -1,14 +1,18 @@
 from brain import Brain
 from config import OPENROUTER_API_KEY
 from modules.listener import listen
-from modules.speaker import speak
+from ultron_voice import speak
 
 # ==========================================
-# AVAN STATUS
+# Ultron STATUS
 # ==========================================
 
 try:
-    from avan_status_client import set_status, set_command
+    from importlib import import_module
+
+    status_client = import_module("Ultron_status_client")
+    set_status = status_client.set_status
+    set_command = status_client.set_command
 except ImportError:
 
     def set_status(status):
@@ -40,10 +44,10 @@ brain = Brain()
 # ==========================================
 
 print("=" * 50)
-print("🤖 AVAN AI")
+print("🤖 Ultron AI")
 print("=" * 50)
 print("🎤 Voice mode activated")
-print("Say 'Bye Avan' to close Avan.")
+print("Say 'Bye Ultron' to close Ultron.")
 print("=" * 50)
 
 set_status("IDLE")
@@ -78,20 +82,20 @@ while True:
         exit_words = [
             "exit",
             "bye",
-            "bye avan",
+            "bye Ultron",
             "goodbye",
-            "goodbye avan",
+            "goodbye Ultron",
             "good bye",
-            "good bye avan",
-            "close avan",
-            "stop avan",
-            "stop avan ai",
+            "good bye Ultron",
+            "close Ultron",
+            "stop Ultron",
+            "stop Ultron ai",
             "quit"
         ]
 
         if command in exit_words:
 
-            print("\nAvanAI : Goodbye Sir.")
+            print("\nUltronAI : Goodbye Sir.")
 
             set_status("SPEAKING")
 
@@ -107,12 +111,12 @@ while True:
 
         set_status("THINKING")
 
-        print("\n🧠 Avan is thinking...")
+        print("\n🧠 Ultron is thinking...")
 
         answer = brain.think(user)
 
         print(
-            f"\n🤖 AvanAI : {answer}"
+            f"\n🤖 UltronAI : {answer}"
         )
 
         # ----------------------------------
@@ -131,7 +135,7 @@ while True:
 
     except KeyboardInterrupt:
 
-        print("\n\n🛑 Avan stopped.")
+        print("\n\n🛑 Ultron stopped.")
 
         set_status("IDLE")
 
@@ -140,7 +144,7 @@ while True:
     except Exception as e:
 
         print(
-            f"\n❌ Avan Error: {e}"
+            f"\n❌ Ultron Error: {e}"
         )
 
         set_status("ERROR")

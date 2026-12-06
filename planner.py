@@ -152,7 +152,7 @@ class TaskPlanner:
             {
                 "step": 2,
                 "action": "execute_task",
-                "description": "Execute the appropriate Avan skill."
+                "description": "Execute the appropriate Ultron skill."
             },
             {
                 "step": 3,
@@ -182,7 +182,7 @@ def show_plan(command):
 
     plan = create_plan(command)
 
-    print("\n🧠 AVAN TASK PLAN")
+    print("\n🧠 Ultron TASK PLAN")
     print("=" * 40)
 
     for step in plan:

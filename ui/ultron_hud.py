@@ -46,10 +46,10 @@ from PySide6.QtWidgets import (
 
 
 # =========================================================
-# AVAN UI BRIDGE
+# Ultron UI BRIDGE
 # =========================================================
 
-from avan_ui_bridge import ui_bridge
+from Ultron_ui_bridge import ui_bridge
 
 
 # =========================================================
@@ -61,10 +61,10 @@ AUDIO_PORT = 5055
 
 
 # =========================================================
-# AVAN HUD
+# Ultron HUD
 # =========================================================
 
-class AvanHUD(QWidget):
+class UltronHUD(QWidget):
 
     def __init__(self):
 
@@ -74,7 +74,7 @@ class AvanHUD(QWidget):
         # WINDOW
         # -------------------------------------------------
 
-        self.setWindowTitle("AVAN AI")
+        self.setWindowTitle("Ultron AI")
 
         self.setMinimumSize(
             1200,
@@ -733,7 +733,7 @@ class AvanHUD(QWidget):
         width
     ):
 
-        # AVAN AI
+        # Ultron AI
 
         painter.setPen(
             QColor(
@@ -754,7 +754,7 @@ class AvanHUD(QWidget):
         painter.drawText(
             35,
             45,
-            "AVAN AI"
+            "Ultron AI"
         )
 
         # Subtitle
@@ -990,7 +990,7 @@ class AvanHUD(QWidget):
         painter.drawText(
             panel_x + 20,
             135,
-            "AVAN ACTIVITY"
+            "Ultron ACTIVITY"
         )
 
         painter.setFont(
@@ -2166,7 +2166,7 @@ class AvanHUD(QWidget):
         painter.drawText(
             35,
             height - 35,
-            "AVAN AI • PERSONAL ASSISTANT"
+            "Ultron AI • PERSONAL ASSISTANT"
         )
 
         painter.drawText(
@@ -2252,7 +2252,7 @@ if __name__ == "__main__":
         sys.argv
     )
 
-    window = AvanHUD()
+    window = UltronHUD()
 
     window.show()
 

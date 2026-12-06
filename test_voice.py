@@ -1,3 +1,9 @@
-from modules.speaker import speak
+from ultron_voice import speak  # pyright: ignore[reportMissingImports]
 
-speak("Hello Boss. I am Avan. I am ready to help you.")
+# Example: AI-generated response
+response = "Hello Sir, main ULTRON hoon."
+
+print("ULTRON:", response)
+
+# Speak the same response
+speak(response)

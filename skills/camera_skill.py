@@ -33,7 +33,7 @@ def run(command):
                     break
 
                 cv2.imshow(
-                    "Avan Camera",
+                    "Ultron Camera",
                     frame
                 )
 
@@ -72,7 +72,7 @@ def run(command):
             )
 
             filename = (
-                "Avan_photo_"
+                "Ultron_photo_"
                 + str(int(time.time()))
                 + ".jpg"
             )

@@ -259,11 +259,11 @@ class Brain:
             "hello",
             "hi",
             "hey",
-            "avan",
-            "hello avan",
-            "hi avan",
-            "hey avan",
-            "wake up avan"
+            "Ultron",
+            "hello Ultron",
+            "hi Ultron",
+            "hey Ultron",
+            "wake up Ultron"
         ]
 
         if user in wake_words:
@@ -310,7 +310,7 @@ class Brain:
         # =================================================
 
         prompt = f"""
-You are Avan, a highly intelligent personal AI assistant.
+You are Ultron, a highly intelligent personal AI assistant.
 
 The user should be addressed as "Sir".
 
@@ -344,7 +344,7 @@ CONVERSATION RULES:
 IMPORTANT:
 
 Commands such as opening applications, controlling the computer,
-mouse, keyboard, camera and system are handled by Avan's skills.
+mouse, keyboard, camera and system are handled by Ultron's skills.
 Do not pretend that you executed such commands yourself.
 
 Examples:

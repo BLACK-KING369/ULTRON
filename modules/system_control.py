@@ -170,7 +170,7 @@ def screenshot():
 
         path = os.path.join(
             desktop,
-            "Avan_screenshot.png"
+            "Ultron_screenshot.png"
         )
 
         image.save(path)

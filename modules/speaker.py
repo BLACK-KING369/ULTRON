@@ -4,11 +4,11 @@ import os
 from playsound3 import playsound
 
 # ==========================================
-# AVAN STATUS CONNECTION
+# Ultron STATUS CONNECTION
 # ==========================================
 
 try:
-    from avan_status_client import set_status
+    from Ultron_status_client import set_status
 except ImportError:
 
     def set_status(status):
@@ -53,7 +53,7 @@ def speak(text):
 
         set_status("SPEAKING")
 
-        print("🔊 Avan is speaking...")
+        print("🔊 Ultron is speaking...")
 
         # ----------------------------------
         # Generate voice
@@ -80,7 +80,7 @@ def speak(text):
         )
 
         print(
-            "🔊 Avan finished speaking"
+            "🔊 Ultron finished speaking"
         )
 
         # ----------------------------------
